@@ -29,14 +29,14 @@ export const categories: readonly Category[] = [
     slug: "home",
     name: "Home",
     blurb: "Desk, chair and room upgrades.",
-    image: "/images/categories/homes.jpeg",
+    image: "/images/categories/Home.jpeg",
     alt: "A white desk with a flower vase and a tan chair in a warm wood-panelled room",
   },
   {
     slug: "tech",
     name: "Tech",
     blurb: "Phones, gadgets and accessories.",
-    image: "/images/categories/techs.jpeg",
+    image: "/images/categories/tech.jpeg",
     alt: "A black smartphone with a stylus, shown from the back and front",
   },
   {

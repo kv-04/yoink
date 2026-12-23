@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ProductCard } from "@/components/ProductCard";
 import { categories, getCategory } from "@/lib/categories";
+import { getCategoryWithProducts } from "@/lib/products";
 
 type Params = PageProps<"/shop/[slug]">["params"];
 
@@ -31,7 +33,7 @@ export default function CategoryPage({ params }: PageProps<"/shop/[slug]">) {
 // The content: this is where we await the URL data.
 async function CategoryContent({ params }: { params: Params }) {
   const { slug } = await params;
-  const category = getCategory(slug);
+  const category = await getCategoryWithProducts(slug);
   if (!category) notFound();
 
   return (
@@ -65,24 +67,39 @@ async function CategoryContent({ params }: { params: Params }) {
         </div>
       </div>
 
-      <section
-        aria-labelledby="empty-heading"
-        className="mt-12 rounded-2xl border-2 border-dashed border-ink bg-white p-10 text-center"
-      >
-        <h2 id="empty-heading" className="text-2xl font-extrabold">
-          Nothing here yet
-        </h2>
-        <p className="mx-auto mt-2 max-w-md text-ink/70">
-          We&apos;re still stocking this aisle. Check back soon, or look
-          around other categories.
-        </p>
-        <Link
-          href="/#categories"
-          className="mt-6 inline-block rounded-xl border-2 border-ink bg-lime px-5 py-3 font-bold shadow-pop"
+      {category.products.length > 0 ? (
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {category.products.map((product) => (
+            <li key={product.id}>
+              <ProductCard
+                name={product.name}
+                description={product.description}
+                priceCents={product.priceCents}
+                stock={product.stock}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <section
+          aria-labelledby="empty-heading"
+          className="mt-12 rounded-2xl border-2 border-dashed border-ink bg-white p-10 text-center"
         >
-          Browse all categories
-        </Link>
-      </section>
+          <h2 id="empty-heading" className="text-2xl font-extrabold">
+            Nothing here yet
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-ink/70">
+            We&apos;re still stocking this aisle. Check back soon, or look
+            around other categories.
+          </p>
+          <Link
+            href="/#categories"
+            className="mt-6 inline-block rounded-xl border-2 border-ink bg-lime px-5 py-3 font-bold shadow-pop"
+          >
+            Browse all categories
+          </Link>
+        </section>
+      )}
     </div>
   );
 }
